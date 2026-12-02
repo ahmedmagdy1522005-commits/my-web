@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9a8d4">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>a little date?</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <div class="sun"></div><div class="cloud cloud-a"></div><div class="cloud cloud-b"></div>
+    <div class="sparkle s1">✦</div><div class="sparkle s2">✧</div><div class="sparkle s3">♡</div>
+    <div class="float-heart h1">♥</div><div class="float-heart h2">♡</div>
+    <div class="pixel-butterfly butterfly-a" aria-hidden="true"></div><div class="pixel-butterfly butterfly-b" aria-hidden="true"></div>
+    <div class="city city-left"></div><div class="city city-right"></div>
+    <div class="mountain back"></div><div class="mountain front"></div>
+    <div class="ground"></div><div class="flower f1">✿</div><div class="flower f2">✿</div>
+  </div>
+  <header class="topbar"><span class="brand"><span class="brand-heart">♥</span> <span id="site-title">a little date?</span></span><span class="pixel-tag">♡ PLAYER 1 ♡</span></header>
+  <main class="game">
+    <div class="progress-wrap" aria-label="Invitation progress"><div class="progress"><i id="progress-fill"></i></div><span id="step-label">1 / 6</span></div>
+    <section class="screen active" id="screen-1" aria-labelledby="invitation-heading">
+      <div class="sprite-frame hero-frame"><div class="frame-corner tl"></div><div class="frame-corner tr"></div><div class="frame-corner bl"></div><div class="frame-corner br"></div><div class="sprite cat" aria-label="A tiny pixel cat"><i class="ear left"></i><i class="ear right"></i><i class="face"></i><i class="eye e1"></i><i class="eye e2"></i><i class="nose"></i><i class="body"></i><i class="tail"></i><i class="blush b1"></i><i class="blush b2"></i></div><span class="frame-label">A VERY IMPORTANT QUESTION</span></div>
+      <p class="eyebrow">✦ a tiny quest for you ✦</p><h1 id="invitation-heading"></h1><p class="subline" id="recipient-line">I made something just for you!</p>
+      <div class="choices"><button class="pixel-btn yes-btn" id="yes-btn">YES! <span>♥</span></button><div class="no-wrap"><button class="pixel-btn no-btn" id="no-btn">NO</button><p class="hint" id="no-message" aria-live="polite">Psst… there is only one right answer ♡</p></div></div>
+    </section>
+    <section class="screen" id="screen-2" aria-labelledby="yay-heading">
+      <div class="sprite-frame couple-frame"><div class="sprite cat small"><i class="ear left"></i><i class="ear right"></i><i class="face"></i><i class="eye e1"></i><i class="eye e2"></i><i class="nose"></i><i class="body"></i><i class="tail"></i><i class="blush b1"></i><i class="blush b2"></i></div><div class="sprite bunny"><i class="ear left"></i><i class="ear right"></i><i class="face"></i><i class="eye e1"></i><i class="eye e2"></i><i class="nose"></i><i class="body"></i><i class="blush b1"></i><i class="blush b2"></i></div><span class="kiss">♥</span></div>
+      <p class="eyebrow">✦ best answer ever ✦</p><h1 id="yay-heading">YAY!</h1><p class="subline">I'm so glad u said yes.</p><button class="pixel-btn primary" id="to-date">PRESS TO CONTINUE <span>→</span></button>
+    </section>
+    <section class="screen" id="screen-3" aria-labelledby="date-heading">
+      <div class="sprite-frame mini-frame"><div class="calendar-sprite"><span>♥</span><b>♡</b><i>12</i></div></div><p class="eyebrow">✦ pick your perfect day ✦</p><h1 id="date-heading">PICK A DATE</h1><p class="subline">Choose the day for our cute little plan.</p>
+      <label class="field-label" for="date-input">OUR DATE</label><div class="date-wrap"><input id="date-input" type="date" aria-label="Choose a date"><span class="date-heart">♥</span></div><p class="selected-date-display" id="selected-date-display" aria-live="polite"></p><p class="error" id="date-error" role="alert"></p><button class="pixel-btn primary" id="to-activity">CONTINUE <span>→</span></button>
+    </section>
+    <section class="screen" id="screen-4" aria-labelledby="activity-heading">
+      <div class="sprite-frame mini-frame activity-frame"><div class="sprite cat small" aria-label="A little pixel cat"><i class="ear left"></i><i class="ear right"></i><i class="face"></i><i class="eye e1"></i><i class="eye e2"></i><i class="nose"></i><i class="body"></i><i class="tail"></i><i class="blush b1"></i><i class="blush b2"></i></div></div><p class="eyebrow">✦ choose our adventure ✦</p><h1 id="activity-heading">WHAT WOULD YOU<br>LIKE TO DO?</h1><div class="activity-grid" id="activity-grid"></div><p class="error" id="activity-error" role="alert"></p><button class="pixel-btn primary" id="lock-btn" disabled>LOCK IT IN <span>♥</span></button>
+    </section>
+    <section class="screen" id="screen-5" aria-labelledby="date-confirmed">
+      <button class="pixel-btn message-alert" id="open-note">♥ 1 NEW MESSAGE</button><div class="sprite-frame couple-frame final-couple"><div class="sprite cat small"><i class="ear left"></i><i class="ear right"></i><i class="face"></i><i class="eye e1"></i><i class="eye e2"></i><i class="nose"></i><i class="body"></i><i class="tail"></i><i class="blush b1"></i><i class="blush b2"></i></div><div class="sprite bunny"><i class="ear left"></i><i class="ear right"></i><i class="face"></i><i class="eye e1"></i><i class="eye e2"></i><i class="nose"></i><i class="body"></i><i class="blush b1"></i><i class="blush b2"></i></div><span class="kiss">♥</span></div><p class="eyebrow">✦ quest complete ✦</p><h1 id="date-confirmed">IT'S A DATE!</h1><div class="confirmation"><div><span>DATE</span><strong id="confirmed-date">—</strong></div><div><span>ACTIVITY</span><strong id="confirmed-activity">—</strong></div></div><p class="subline">I can't wait to spend the day with you! <span>♡</span></p>
+    </section>
+    <section class="screen" id="screen-6" aria-label="A personal love note"><div class="overlay" id="note-overlay" aria-hidden="true"><div class="note-window" role="dialog" aria-modal="true" aria-labelledby="note-title"><div class="window-bar"><span id="note-title">♡ love_note.txt</span><button id="close-note" aria-label="Close note">×</button></div><div class="note-content"><div class="note-heart">♥</div><p id="note-message"></p><p class="signature" id="note-signature"></p></div></div></div></section>
+  </main>
+  <div class="particles" id="particles" aria-hidden="true"></div>
+  <footer><span>MADE WITH <b>♥</b> JUST FOR YOU</span><span>♡ 8-BIT ROMANCE ♡</span></footer>
+</body>
+</html>
