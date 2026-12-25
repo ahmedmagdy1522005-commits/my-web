@@ -1,40 +1,34 @@
 # A Little Love Letter
 
-A responsive, deployable animated love-letter scene made with HTML, CSS, vanilla JavaScript and Canvas 2D. It uses no images, SVG, video, external fonts, libraries, APIs, backend, or build step.
+A self-contained animated love-letter page made with HTML, CSS, Canvas 2D and vanilla JavaScript. No dependencies, image assets, API keys, backend, or build step.
 
-## Run locally on Windows
+## Run locally
 
-Open CMD in this folder and run:
+Open `index.html` in a modern browser, or run:
 
-```bat
+```bash
 python -m http.server 8000
 ```
 
-If `python` is not recognized, try `py -m http.server 8000`. Open `http://localhost:8000` in your browser. Keep the CMD window open while testing; press `Ctrl+C` to stop the server.
+Then visit `http://localhost:8000`.
 
 ## Publish on GitHub Pages
 
-1. Create a new **public** GitHub repository (for example `love-letter`).
-2. Extract this ZIP. Upload the four files `index.html`, `style.css`, `script.js`, and `README.md` directly into the repository root (not inside an extra nested folder).
-3. On GitHub, open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Choose branch `main` and folder `/(root)`, then click **Save**.
-6. Wait for the Pages deployment to finish. Your site URL will look like `https://YOUR-USERNAME.github.io/love-letter/`.
+1. Put `index.html`, `style.css`, `script.js`, and `README.md` in the repository root.
+2. In the repository, open **Settings → Pages**.
+3. Under **Build and deployment**, choose **Deploy from a branch**, branch `main`, folder `/(root)`, then Save.
+4. Wait for the Pages deployment to finish. Your site URL appears on the Pages settings screen.
 
-No GitHub Actions, package installation, secrets, API keys, or build command are required. The CSS and JavaScript use relative paths, so repository URLs work.
+To update an existing repository, upload these files again to the repository root and confirm **Commit changes**. GitHub will replace files with the same names.
 
 ## Customize
 
-At the top of `script.js`, edit the `CONFIG` object:
+Edit the `CONFIG` object at the top of `script.js`:
 
-- `message`: the lines shown on the letter.
-- `intro` and `credit`: small labels.
-- `timings`: animation milestones in seconds.
-- `colors`: paper, ink, and rose palette.
-- `particleCount`: floating particle density.
+- `message`: the five lines shown on the letter.
+- `intro` and `credit`: small captions.
+- `timings`: animation sequence in seconds.
+- `colors`: paper, ink, rose and stem colors.
+- `particleCount`: number of floating particles.
 
-The timeline is approximately 15 seconds: closed envelope, seal and flap opening, letter rising and text appearing, paper dissolving, rose stem and leaves growing, then the petals blooming. The artwork is drawn procedurally with Canvas 2D.
-
-## Controls and accessibility
-
-The animation starts automatically. A Replay button appears after completion. The canvas has an accessible description and the page respects reduced-motion preferences. It scales to mobile portrait and landscape layouts.
+All paths are relative, so the project works from a GitHub repository subpath such as `/my-web/`.
