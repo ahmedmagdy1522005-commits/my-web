@@ -1,26 +1,40 @@
-# A Little Date
+# A Little Love Letter
 
-A responsive, static pixel-art invitation inspired by the supplied reference. The project has no framework, package installation, external fonts, or remote image dependencies. The local cat, bunny, city, and app icon assets are in `assets/`.
+A responsive, deployable animated love-letter scene made with HTML, CSS, vanilla JavaScript and Canvas 2D. It uses no images, SVG, video, external fonts, libraries, APIs, backend, or build step.
 
-## Run locally
+## Run locally on Windows
 
-For a quick preview, open `index.html`. To test PWA features such as the service worker, serve the `outputs` folder locally instead:
+Open CMD in this folder and run:
 
-```powershell
-cd outputs
+```bat
 python -m http.server 8000
 ```
 
-Then open `http://localhost:8000`. Browsers treat `localhost` as a secure context, so the service worker can run there.
+If `python` is not recognized, try `py -m http.server 8000`. Open `http://localhost:8000` in your browser. Keep the CMD window open while testing; press `Ctrl+C` to stop the server.
 
-## Personalize
+## Publish on GitHub Pages
 
-Edit only `config.js` to change the site title, recipient and sender names, invitation question, note, signature, activities, colors, or local character illustration paths. Keep replacement artwork inside `assets/` and use relative paths such as `assets/my-cat.svg`.
+1. Create a new **public** GitHub repository (for example `love-letter`).
+2. Extract this ZIP. Upload the four files `index.html`, `style.css`, `script.js`, and `README.md` directly into the repository root (not inside an extra nested folder).
+3. On GitHub, open **Settings → Pages**.
+4. Under **Build and deployment**, choose **Deploy from a branch**.
+5. Choose branch `main` and folder `/(root)`, then click **Save**.
+6. Wait for the Pages deployment to finish. Your site URL will look like `https://YOUR-USERNAME.github.io/love-letter/`.
 
-## Deploy and share
+No GitHub Actions, package installation, secrets, API keys, or build command are required. The CSS and JavaScript use relative paths, so repository URLs work.
 
-Upload the **contents** of `outputs/` to a static host that provides HTTPS. For GitHub Pages, put these files at the root of a repository, then open **Settings → Pages**, choose the `main` branch and `/ (root)`, and save. Once Pages provides the HTTPS address, share that link. Any static HTTPS host works too.
+## Customize
 
-On Android, open the link in Chrome and choose **Install app** or **Add to Home screen**. On iPhone or iPad, open it in Safari, tap **Share**, then **Add to Home Screen**. Visit the deployed site once while online to cache its essential files for offline use.
+At the top of `script.js`, edit the `CONFIG` object:
 
-When publishing a new version, change `CACHE_NAME` in `sw.js` (for example, from `little-date-v1` to `little-date-v2`) so installed copies refresh their offline cache.
+- `message`: the lines shown on the letter.
+- `intro` and `credit`: small labels.
+- `timings`: animation milestones in seconds.
+- `colors`: paper, ink, and rose palette.
+- `particleCount`: floating particle density.
+
+The timeline is approximately 15 seconds: closed envelope, seal and flap opening, letter rising and text appearing, paper dissolving, rose stem and leaves growing, then the petals blooming. The artwork is drawn procedurally with Canvas 2D.
+
+## Controls and accessibility
+
+The animation starts automatically. A Replay button appears after completion. The canvas has an accessible description and the page respects reduced-motion preferences. It scales to mobile portrait and landscape layouts.
